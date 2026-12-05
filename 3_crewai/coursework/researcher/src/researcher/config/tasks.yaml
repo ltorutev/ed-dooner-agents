@@ -1,0 +1,17 @@
+research_task:
+  description: >
+    Investiga a fondo sobre {topic}.
+    Asegúrate de encontrar toda la información interesante y relevante,
+    teniendo en cuenta que el año actual es {current_year}.
+  expected_output: >
+    Una lista de 10 viñetas con la información más relevante sobre {topic}
+  agent: researcher
+
+reporting_task:
+  description: >
+    Revisa el contexto recibido y desarrolla cada tema en una sección completa para un informe.
+    Asegúrate de que el informe sea detallado e incluya toda la información relevante.
+  expected_output: >
+    Un informe completo con los temas principales, cada uno desarrollado en una sección detallada.
+    En formato Markdown y sin «```».
+  agent: reporting_analyst
