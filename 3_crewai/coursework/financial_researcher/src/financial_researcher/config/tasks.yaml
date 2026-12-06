@@ -1,17 +1,33 @@
 research_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
+    Realiza una investigación exhaustiva y actualizada sobre la empresa {company}. Céntrate en:
+    1. Situación y salud actuales de la empresa
+    2. Rendimiento histórico de la empresa
+    3. Principales retos y oportunidades
+    4. Noticias y acontecimientos recientes
+    5. Perspectivas futuras y posibles desarrollos
+    IMPORTANTE: la información DEBE estar actualizada y ser relevante para la fecha actual, {current_date}.
+    Asegúrate de organizar los hallazgos en un formato estructurado con secciones claras.
   expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
+    Un documento de investigación completo con secciones bien organizadas que cubra
+    todos los aspectos solicitados de {company}. Incluye datos, cifras
+    y ejemplos concretos cuando corresponda.
   agent: researcher
 
-reporting_task:
+analysis_task:
   description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    Analiza los hallazgos de la investigación y crea un informe completo sobre {company}.
+    El informe debe:
+    1. Empezar con un resumen ejecutivo
+    2. Incluir toda la información clave de la investigación
+    3. Aportar un análisis perspicaz de las tendencias y los patrones
+    4. Ofrecer una perspectiva de mercado para la empresa, indicando que no debe utilizarse para tomar decisiones de inversión
+    5. Tener un formato profesional y fácil de leer, con encabezados claros
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    Un informe pulido y profesional sobre {company} que presente los hallazgos
+    de la investigación junto con análisis y conclusiones adicionales. El informe debe estar bien estructurado
+    e incluir un resumen ejecutivo, secciones principales y una conclusión.
+  agent: analyst
+  context:
+    - research_task
+  output_file: output/report.md
