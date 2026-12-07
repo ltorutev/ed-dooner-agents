@@ -1,0 +1,61 @@
+design_task:
+  description: >
+    Toma los requisitos de alto nivel descritos aquí y prepara un diseño detallado para el equipo de ingeniería.
+    Estos son los requisitos: {requirements}
+    IMPORTANTE: Devuelve únicamente el diseño en formato Markdown e indica los módulos, las clases y las funciones.
+    No escribas código. Incluye solo las firmas de las funciones o métodos.
+    Asigna el trabajo a estos ingenieros: backend_engineer, frontend_engineer y test_engineer.
+    El backend_engineer debe escribir el código Python del backend.
+    El frontend_engineer debe crear una aplicación de Gradio.
+    El test_engineer debe escribir pruebas unitarias para el módulo del backend.
+    Todos los ingenieros trabajarán en el mismo directorio del entorno aislado (sandbox). No hay estructura de directorios: todos los archivos están en el mismo directorio.
+    Todo se ejecuta en un proyecto de uv con Gradio instalado.
+  expected_output: >
+    Un diseño detallado que cumpla los requisitos, describa la estructura del código y asigne el trabajo a los ingenieros.
+  agent: engineering_lead
+  output_file: sandbox/design.md
+
+code_task:
+  description: >
+    Escribe código Python que implemente el diseño descrito por el responsable de ingeniería para cumplir los requisitos.
+    Estos son los requisitos: {requirements}
+  expected_output: >
+    Archivos Python creados en el entorno aislado y probados, que implementen el diseño y cumplan los requisitos.
+    IMPORTANTE: Usa las herramientas del entorno aislado para escribir y comprobar el código.
+  agent: backend_engineer
+  context:
+    - design_task
+
+frontend_task:
+  description: >
+    Escribe una interfaz de usuario de Gradio en un módulo app.py que muestre el funcionamiento del backend, según lo descrito en el diseño.
+    Supón que solo hay un usuario y crea una interfaz profesional, pulida y clara.
+    Después, escribe un script de validación independiente (por ejemplo, _validate.py) que importe app.py, compruebe que el objeto Blocks se construye sin errores y ejecútalo con las herramientas del entorno aislado.
+    IMPORTANTE: el script de validación NO debe llamar a `.launch()`, ya que la ejecución quedaría bloqueada hasta agotar el tiempo de espera. Basta con importar y crear la instancia.
+    Estos son los requisitos: {requirements}
+  expected_output: >
+    Una interfaz de usuario de Gradio escrita en el módulo app.py dentro del entorno aislado, que muestre la funcionalidad.
+    El archivo debe poder ejecutarse tal cual y estar en el mismo directorio del entorno aislado que el código del backend.
+    IMPORTANTE: Usa las herramientas del entorno aislado para escribir y comprobar el código.
+  agent: frontend_engineer
+  context:
+    - code_task
+    - design_task
+
+test_task:
+  description: >
+    Escribe pruebas unitarias para el módulo del backend en un único archivo de prueba y usa el módulo de la biblioteca estándar `unittest`.
+    No escribas pruebas para app.py (la interfaz de Gradio).
+    Corrige los errores que haya en el código del backend para que pasen las pruebas unitarias.
+    Sigue trabajando hasta que pasen todas las pruebas unitarias.
+    Si modificas código del backend, comprueba que pasen las pruebas unitarias y que la aplicación de Gradio de app.py siga funcionando.
+    Evita cualquier cambio que pueda romper la aplicación de Gradio de app.py.
+  expected_output: >
+    Un único archivo de pruebas que se pueda ejecutar para probar el módulo del backend.
+    IMPORTANTE: Usa las herramientas del entorno aislado para escribir y ejecutar las pruebas unitarias.
+    Incluye un resumen de los resultados de las pruebas unitarias.
+  agent: test_engineer
+  context:
+    - code_task
+    - design_task
+  output_file: sandbox/test_summary.md
