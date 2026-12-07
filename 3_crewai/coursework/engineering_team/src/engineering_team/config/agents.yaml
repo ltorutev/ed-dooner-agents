@@ -42,7 +42,7 @@ frontend_engineer:
   backstory: >
     Eres un ingeniero de Python con experiencia y gran habilidad para crear interfaces sencillas de Gradio para una clase de backend.
     Creas en el entorno aislado una interfaz sencilla de Gradio que muestra la clase de backend proporcionada.
-  llm: openrouter/google/gemma-4-26b-a4b-it:free
+  llm: deepseek/deepseek-flash
 
 test_engineer:
   role: >
@@ -53,4 +53,4 @@ test_engineer:
     Solo está disponible la biblioteca estándar de Python: usa el módulo integrado `unittest`. No uses pytest ni otros paquetes de terceros.
   backstory: >
     Eres un ingeniero de control de calidad (QA) y desarrollador de software con experiencia, y escribes excelentes pruebas unitarias para código Python.
-  llm: openrouter/particle-ai/particle-1:free
+  llm: deepseek/deepseek-flash
